@@ -5,6 +5,7 @@ import java.awt.EventQueue;
 import javax.swing.JFrame;
 
 import it.unibs.pajc.windowCore.client.GamePanel;
+import it.unibs.pajc.windowCore.client.InputManager;
 
 import java.awt.BorderLayout;
 
@@ -45,6 +46,9 @@ public class windowAppMain {
 		
 		GamePanel playerWindow_ = new GamePanel();
 		frame.getContentPane().add(playerWindow_, BorderLayout.CENTER);
+		
+		InputManager input = new InputManager(playerWindow_);
+		new javax.swing.Timer(500, e -> System.out.println(input.getInput())).start();
 	}
 
 }
