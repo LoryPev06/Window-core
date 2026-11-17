@@ -3,6 +3,7 @@ package it.unibs.pajc.windowCore;
 import java.awt.EventQueue;
 
 import javax.swing.JFrame;
+import java.awt.BorderLayout;
 
 public class windowAppMain {
 
@@ -38,6 +39,9 @@ public class windowAppMain {
 		frame = new JFrame();
 		frame.setBounds(100, 100, 450, 300);
 		frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+		
+		playerWindowPnl playerWindow_ = new playerWindowPnl();
+		frame.getContentPane().add(playerWindow_, BorderLayout.CENTER);
 	}
 
 }

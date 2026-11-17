@@ -1,4 +1,4 @@
-package it.unibs.pajc.windowCore; // adatta il package alla tua struttura
+package it.unibs.pajc.windowCore;
 
 /**
  * Parametri di base del gioco, condivisi tra client e server.
@@ -6,6 +6,9 @@ package it.unibs.pajc.windowCore; // adatta il package alla tua struttura
  * Regole d'uso:
  *  - solo costanti (static final): nessuno stato modificabile qui dentro;
  *  - tutte le misure di spazio sono in UNITA' DEL MONDO, mai in pixel dello schermo;
+ *  - origine del mondo in alto a sinistra, asse y verso il basso (come Swing);
+ *  - le posizioni iniziali si ottengono con coreStart/shipStart (Vector2 e' immutabile,
+ *    quindi si possono restituire direttamente).
  *  - i valori sono segnaposto da regolare durante i test.
  */
 public final class VariableCollector {
@@ -37,36 +40,100 @@ public final class VariableCollector {
     public static final int    CORE_RADIUS        = 40;
     public static final int    CORE_MAX_HP        = 100;
 
-    // Finestra fissa del nucleo (deve stare dentro il quadrante: 960 x 540)
+    // Finestra fissa del nucleo, centrata sul nucleo.
+    // Deve stare nel mondo: servono x >= CORE_WINDOW_WIDTH/2 e y >= CORE_WINDOW_HEIGHT/2.
     public static final int    CORE_WINDOW_WIDTH  = 360;
     public static final int    CORE_WINDOW_HEIGHT = 240;
 
-    // Centro del quadrante spostato di CORE_CORNER_OFFSET verso l'angolo
-    public static final int    CORE_CORNER_OFFSET = 80;
+    // ------------------------------------------------------------------
+    // DISPOSIZIONE INIZIALE (nuclei e navicelle)
+    // ------------------------------------------------------------------
 
-    /** Indice giocatore: 0 = alto-sx, 1 = alto-dx, 2 = basso-sx, 3 = basso-dx. */
-    public static final int[] CORE_X = {
-            WORLD_WIDTH / 4 - CORE_CORNER_OFFSET,
-            3 * WORLD_WIDTH / 4 + CORE_CORNER_OFFSET,
-            WORLD_WIDTH / 4 - CORE_CORNER_OFFSET,
-            3 * WORLD_WIDTH / 4 + CORE_CORNER_OFFSET
+    // Scostamento dei nuclei: centro del quadrante spostato di CORE_CORNER_OFFSET verso l'angolo
+    public static final int CORE_CORNER_OFFSET = 80;
+
+    // Centro del mondo e distanze dal centro (DECLARARE PRIMA di usarle negli array)
+    public static final int CX = WORLD_WIDTH / 2;
+    public static final int CY = WORLD_HEIGHT / 2;
+    public static final int DX = WORLD_WIDTH / 4 + CORE_CORNER_OFFSET;   // 560
+    public static final int DY = WORLD_HEIGHT / 4 + CORE_CORNER_OFFSET;  // 350
+
+    // La navicella parte vicino al proprio nucleo, spostata verso il centro del mondo
+    public static final int SHIP_START_OFFSET_X = 100;
+    public static final int SHIP_START_OFFSET_Y = 60;
+    public static final int SHIP_START_OFFSET_TEST_Y = 100; // solo per la partita a 1 giocatore (test)
+
+    // L'indice e' il numero del giocatore.
+    // 4 giocatori: 0 = alto-sx, 1 = alto-dx, 2 = basso-sx, 3 = basso-dx.
+
+    private static final Vector2[] CORE_1_PLAYER = {
+            new Vector2(CX, CY)
     };
-    public static final int[] CORE_Y = {
-            WORLD_HEIGHT / 4 - CORE_CORNER_OFFSET,
-            WORLD_HEIGHT / 4 - CORE_CORNER_OFFSET,
-            3 * WORLD_HEIGHT / 4 + CORE_CORNER_OFFSET,
-            3 * WORLD_HEIGHT / 4 + CORE_CORNER_OFFSET
+    private static final Vector2[] CORE_2_PLAYERS = {
+            new Vector2(CX - DX, CY), new Vector2(CX + DX, CY)
     };
+    private static final Vector2[] CORE_3_PLAYERS = {
+            new Vector2(CX, CY - DY), new Vector2(CX - DX, CY + DY), new Vector2(CX + DX, CY + DY)
+    };
+    private static final Vector2[] CORE_4_PLAYERS = {
+            new Vector2(CX - DX, CY - DY), new Vector2(CX + DX, CY - DY),
+            new Vector2(CX - DX, CY + DY), new Vector2(CX + DX, CY + DY)
+    };
+
+    private static final Vector2[] SHIP_1_PLAYER = {
+            new Vector2(CX, CY + SHIP_START_OFFSET_TEST_Y)
+    };
+    private static final Vector2[] SHIP_2_PLAYERS = {
+            new Vector2(CX - DX + SHIP_START_OFFSET_X, CY),
+            new Vector2(CX + DX - SHIP_START_OFFSET_X, CY)
+    };
+    private static final Vector2[] SHIP_3_PLAYERS = {
+            new Vector2(CX,                            CY - DY + SHIP_START_OFFSET_Y),
+            new Vector2(CX - DX + SHIP_START_OFFSET_X, CY + DY - SHIP_START_OFFSET_Y),
+            new Vector2(CX + DX - SHIP_START_OFFSET_X, CY + DY - SHIP_START_OFFSET_Y)
+    };
+    private static final Vector2[] SHIP_4_PLAYERS = {
+            new Vector2(CX - DX + SHIP_START_OFFSET_X, CY - DY + SHIP_START_OFFSET_Y),
+            new Vector2(CX + DX - SHIP_START_OFFSET_X, CY - DY + SHIP_START_OFFSET_Y),
+            new Vector2(CX - DX + SHIP_START_OFFSET_X, CY + DY - SHIP_START_OFFSET_Y),
+            new Vector2(CX + DX - SHIP_START_OFFSET_X, CY + DY - SHIP_START_OFFSET_Y)
+    };
+
+    // Indicizzati da (numero di giocatori - 1)
+    private static final Vector2[][] CORE_BY_PLAYERS = {
+            CORE_1_PLAYER, CORE_2_PLAYERS, CORE_3_PLAYERS, CORE_4_PLAYERS
+    };
+    private static final Vector2[][] SHIP_BY_PLAYERS = {
+            SHIP_1_PLAYER, SHIP_2_PLAYERS, SHIP_3_PLAYERS, SHIP_4_PLAYERS
+    };
+
+    /** Posizione del nucleo del giocatore {@code index} in una partita da {@code numPlayers}. */
+    public static Vector2 coreStart(int numPlayers, int index) {
+        return startFrom(CORE_BY_PLAYERS, numPlayers, index);
+    }
+
+    /** Posizione iniziale della navicella del giocatore {@code index}. */
+    public static Vector2 shipStart(int numPlayers, int index) {
+        return startFrom(SHIP_BY_PLAYERS, numPlayers, index);
+    }
+
+    private static Vector2 startFrom(Vector2[][] table, int numPlayers, int index) {
+        if (numPlayers < 1 || numPlayers > MAX_PLAYERS)
+            throw new IllegalArgumentException("numPlayers fuori range: " + numPlayers);
+        if (index < 0 || index >= numPlayers)
+            throw new IllegalArgumentException("indice giocatore fuori range: " + index);
+        return table[numPlayers - 1][index];
+    }
 
     // ------------------------------------------------------------------
     // FINESTRA DEL GIOCATORE
     // ------------------------------------------------------------------
-    public static final int    PLAYER_WINDOW_MIN_WIDTH   = 320;
-    public static final int    PLAYER_WINDOW_MIN_HEIGHT  = 180;
-    public static final int    PLAYER_WINDOW_START_WIDTH = 480;
-    public static final int    PLAYER_WINDOW_START_HEIGHT = 270;
-    public static final int    PLAYER_WINDOW_MAX_WIDTH   = WORLD_WIDTH;
-    public static final int    PLAYER_WINDOW_MAX_HEIGHT  = WORLD_HEIGHT;
+    public static final int    PLAYER_WINDOW_MIN_WIDTH     = 320;
+    public static final int    PLAYER_WINDOW_MIN_HEIGHT    = 180;
+    public static final int    PLAYER_WINDOW_START_WIDTH   = 480;  // finestra iniziale: centrata sulla navicella
+    public static final int    PLAYER_WINDOW_START_HEIGHT  = 270;
+    public static final int    PLAYER_WINDOW_MAX_WIDTH     = WORLD_WIDTH;
+    public static final int    PLAYER_WINDOW_MAX_HEIGHT    = WORLD_HEIGHT;
 
     /** Di quanto si sposta un bordo quando un proiettile lo colpisce. */
     public static final int    WINDOW_EXPAND_PER_HIT = 20;

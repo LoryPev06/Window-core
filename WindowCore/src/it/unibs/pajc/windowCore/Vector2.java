@@ -1,33 +1,60 @@
 package it.unibs.pajc.windowCore;
 
-public class Vector2 {
-	public double x;
-	public double y;
-	public Vector2 (double x, double y) {
+import java.util.Locale;
+
+/**
+ * Vettore 2D immutabile: nessun metodo modifica l'oggetto, ogni operazione restituisce un nuovo Vector2.
+ * Si puo' quindi condividere liberamente tra entita' e thread.
+ */
+public final class Vector2 {
+
+	public static final Vector2 ZERO = new Vector2(0, 0);
+
+	public final double x;
+	public final double y;
+
+	public Vector2(double x, double y) {
 		this.x = x;
 		this.y = y;
 	}
-	public void add(Vector2 v) {x += v.x; y += v.y;}
-	public void sub(Vector2 v) {x -= v.x; y -= v.y;}
-	public void opposite() {x *= -1; y *= -1;}
-	public void prod (double d) {x *= d; y *= d;}
-	public double mod() {return Math.sqrt(x*x+y*y);}
+
+	public Vector2 add(Vector2 v) {return new Vector2(x + v.x, y + v.y);}
+	public Vector2 sub(Vector2 v) {return new Vector2(x - v.x, y - v.y);}
+	public Vector2 opposite() {return new Vector2(-x, -y);}
+	public Vector2 prod(double d) {return new Vector2(x * d, y * d);}
+
+	public double mod() {return Math.sqrt(x * x + y * y);}
+
+	/** Versore con la stessa direzione; per il vettore nullo restituisce il vettore nullo. */
 	public Vector2 direction() {
 		double m = mod();
-		if (m == 0) return new Vector2(0, 0);
-		return new Vector2(x/m, y/m);
+		if (m == 0) return ZERO;
+		return new Vector2(x / m, y / m);
 	}
-	public double dist(Vector2 v) {
-		Vector2 tmp = new Vector2(x, y);
-		tmp.sub(v);
-		return tmp.mod();
-	}
-	
-	public void flipH() {x*=-1;}
-	public void flipV() {y*=-1;}
-	public boolean equals (Vector2 v) {return (x == v.x && y == v.y);}
-	public String toString() {return String.format("(%.2f, %.2f)", x, y);}
+
+	public double dist(Vector2 v) {return sub(v).mod();}
+
+	public Vector2 flipH() {return new Vector2(-x, y);}
+	public Vector2 flipV() {return new Vector2(x, -y);}
+
+	/** Angolo in radianti rispetto all'asse x positivo, in (-PI, PI]. */
 	public double angle() {return Math.atan2(y, x);}
-	
-	
+
+	@Override
+	public boolean equals(Object o) {
+		if (this == o) return true;
+		if (!(o instanceof Vector2)) return false;
+		Vector2 v = (Vector2) o;
+		return x == v.x && y == v.y;
+	}
+
+	@Override
+	public int hashCode() {
+		// "+ 0.0" trasforma -0.0 in 0.0, cosi' vettori uguali per == hanno lo stesso hash
+		return 31 * Double.hashCode(x + 0.0) + Double.hashCode(y + 0.0);
+	}
+
+	/** Locale.US: sempre il punto decimale, anche se il testo finisse in un messaggio di rete. */
+	@Override
+	public String toString() {return String.format(Locale.US, "(%.2f, %.2f)", x, y);}
 }
