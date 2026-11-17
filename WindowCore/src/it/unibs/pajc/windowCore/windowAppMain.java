@@ -6,6 +6,7 @@ import javax.swing.JFrame;
 
 import it.unibs.pajc.windowCore.client.GamePanel;
 import it.unibs.pajc.windowCore.client.InputManager;
+import it.unibs.pajc.windowCore.client.ViewportMapper;
 
 import java.awt.BorderLayout;
 
@@ -44,10 +45,10 @@ public class windowAppMain {
 		frame.setBounds(100, 100, 450, 300);
 		frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
 		
-		GamePanel playerWindow_ = new GamePanel();
-		frame.getContentPane().add(playerWindow_, BorderLayout.CENTER);
+		GamePanel playerWindow = new GamePanel();
+		frame.getContentPane().add(playerWindow, BorderLayout.CENTER);
 		
-		InputManager input = new InputManager(playerWindow_);
+		InputManager input = new InputManager(playerWindow, new ViewportMapper(playerWindow));
 		new javax.swing.Timer(500, e -> System.out.println(input.getInput())).start();
 	}
 

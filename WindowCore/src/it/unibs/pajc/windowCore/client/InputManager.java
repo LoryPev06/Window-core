@@ -1,9 +1,7 @@
 package it.unibs.pajc.windowCore.client;
 
-import java.awt.event.ActionEvent;
-import java.awt.event.KeyEvent;
-import java.awt.event.MouseAdapter;
-import java.awt.event.MouseEvent;
+import java.awt.*;
+import java.awt.event.*;
 
 import javax.swing.AbstractAction;
 import javax.swing.ActionMap;
@@ -17,18 +15,19 @@ import it.unibs.pajc.windowCore.shared.Vector2;
 
 public class InputManager {
 	private final JComponent component; //pannello
+	private final ViewportMapper mapper;
 	private boolean up, down, left, right, shooting;
-	private Vector2 mousePosition;
 	InputMap inputMap;
 	ActionMap actionMap;
+	Point lastPointer;
 	
 	
-	public InputManager(JComponent c) {
-		component = c;
+	public InputManager(JComponent component, ViewportMapper mapper) {
+		this.component = component;
+		this.mapper = mapper;
 		inputMap = component.getInputMap(JComponent.WHEN_IN_FOCUSED_WINDOW);
 		actionMap = component.getActionMap();
-		mousePosition = Vector2.ZERO;
-		
+		lastPointer = new Point(0, 0);
 		bindKey(KeyEvent.VK_A, () -> left = true, () -> left = false);
 		bindKey(KeyEvent.VK_D, () -> right = true, () -> right = false);
 		bindKey(KeyEvent.VK_W, () -> up = true, () -> up = false);
@@ -37,12 +36,8 @@ public class InputManager {
 		MouseAdapter ma = new MouseAdapter() {
 		    @Override public void mousePressed(MouseEvent e)  { if (SwingUtilities.isLeftMouseButton(e)) shooting = true; }
 		    @Override public void mouseReleased(MouseEvent e) { if (SwingUtilities.isLeftMouseButton(e)) shooting = false; }
-		    @Override public void mouseMoved(MouseEvent e)    { mousePosition = new Vector2(e.getX(), e.getY()); }
-		    @Override public void mouseDragged(MouseEvent e)  { mousePosition = new Vector2(e.getX(), e.getY()); }
 		};
-		component.addMouseListener(ma);
-		component.addMouseMotionListener(ma);
-		
+		component.addMouseListener(ma);		
 	}
 	
 	private void bindKey(int keyCode, Runnable onPress, Runnable onRelease) {
@@ -65,7 +60,14 @@ public class InputManager {
 		if (left) move = move.add(Vector2.LEFT);
 		if (right) move = move.add(Vector2.RIGHT);
 		move = move.direction();
-		return new PlayerInput(move, mousePosition, shooting);
+		Vector2 aim = mapper.screenToWorld(getMousePosition());
+		return new PlayerInput(move, aim, shooting);
+	}
+	
+	protected Point getMousePosition() {
+		PointerInfo info = MouseInfo.getPointerInfo();   // può restituire null
+	    if (info != null) lastPointer = info.getLocation();
+	    return lastPointer; 
 	}
 	
 }
