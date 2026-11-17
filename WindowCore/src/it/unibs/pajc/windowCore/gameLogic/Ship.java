@@ -11,8 +11,8 @@ public class Ship extends Entity{
     private volatile PlayerInput input;
     private double cooldown;
 	
-	public Ship (int id, EntityType type, Vector2 pos, double radius, int player, PlayerInput input) {
-		super(id, type, pos, radius);
+	public Ship (int id, Vector2 pos, double radius, int player, PlayerInput input) {
+		super(id, EntityType.SHIP, pos, radius);
 		this.playerIndex = player;
 		this.input= input;
 	}
