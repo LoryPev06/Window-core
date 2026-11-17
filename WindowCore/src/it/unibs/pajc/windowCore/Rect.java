@@ -19,4 +19,33 @@ public class Rect {
 	public double bottom() {return y + height;}
 	public Vector2 center() {return new Vector2(x + width / 2, y + height / 2);}
 	
+	public double x() {return x;}
+	public double y() {return y;}
+	public double width() {return width;}
+	public double height() {return height;}
+	
+	public boolean contains (Vector2 p) {
+		if (p.x >= x && p.x < x+width) {
+			if (p.y >= y && p.y < y+height) return true;
+		}
+		return false;
+	}
+	
+	public boolean containsCircle (Vector2 c, double r) {
+		return (c.x >=x+r && c.x <= right()-r && c.y >= y+r && c.y <= bottom()-r);
+	}
+	
+	public Vector2 clamp(Vector2 p, double margin) {
+		double tmpX = Math.max(x+margin, Math.min(right()-margin,  p.x));
+		double tmpY = Math.max(y+margin, Math.min(bottom()-margin,  p.y));
+		return new Vector2(tmpX, tmpY);
+	}
+	
+	public boolean collidesWithCircle (Vector2 c, double r) {
+		Vector2 tmp = clamp(c, 0);
+		return c.dist(tmp) <=r;
+	}
+	
+	
+	
 }

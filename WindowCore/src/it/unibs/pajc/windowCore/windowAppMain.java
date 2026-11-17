@@ -40,7 +40,7 @@ public class windowAppMain {
 		frame.setBounds(100, 100, 450, 300);
 		frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
 		
-		playerWindowPnl playerWindow_ = new playerWindowPnl();
+		GamePanel playerWindow_ = new GamePanel();
 		frame.getContentPane().add(playerWindow_, BorderLayout.CENTER);
 	}
 

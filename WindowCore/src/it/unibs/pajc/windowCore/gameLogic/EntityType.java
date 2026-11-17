@@ -1,4 +1,4 @@
-package it.unibs.pajc.windowCore;
+package it.unibs.pajc.windowCore.gameLogic;
 
 public enum EntityType {
 	SHIP,

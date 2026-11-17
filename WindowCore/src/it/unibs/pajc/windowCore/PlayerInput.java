@@ -1,5 +1,5 @@
 package it.unibs.pajc.windowCore;
 
-public class gameWorld {
+public class PlayerInput {
 
 }
