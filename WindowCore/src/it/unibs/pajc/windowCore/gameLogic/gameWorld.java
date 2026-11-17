@@ -1,7 +1,8 @@
 package it.unibs.pajc.windowCore.gameLogic;
 
 import it.unibs.pajc.windowCore.*;
-import it.unibs.pajc.windowCore.Vector2;
+import it.unibs.pajc.windowCore.shared.VariableCollector;
+import it.unibs.pajc.windowCore.shared.Vector2;
 
 public class gameWorld {
 	private int worldWidth, worldHeight;

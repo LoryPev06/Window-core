@@ -1,4 +1,4 @@
-package it.unibs.pajc.windowCore;
+package it.unibs.pajc.windowCore.client;
 
 import javax.swing.InputMap;
 import javax.swing.JComponent;

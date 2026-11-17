@@ -1,4 +1,4 @@
-package it.unibs.pajc.windowCore;
+package it.unibs.pajc.windowCore.client;
 
 import java.awt.Color;
 import java.awt.Graphics;

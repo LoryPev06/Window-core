@@ -1,4 +1,4 @@
-package it.unibs.pajc.windowCore;
+package it.unibs.pajc.windowCore.shared;
 
 /**
  * Parametri di base del gioco, condivisi tra client e server.

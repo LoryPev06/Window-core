@@ -1,6 +1,8 @@
 package it.unibs.pajc.windowCore.gameLogic;
 
-import it.unibs.pajc.windowCore.Vector2;
+import it.unibs.pajc.windowCore.shared.EntityType;
+import it.unibs.pajc.windowCore.shared.EntityView;
+import it.unibs.pajc.windowCore.shared.Vector2;
 
 public abstract class Entity {
     protected final int id;

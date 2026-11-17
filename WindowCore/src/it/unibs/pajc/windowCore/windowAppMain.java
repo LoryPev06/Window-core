@@ -3,6 +3,9 @@ package it.unibs.pajc.windowCore;
 import java.awt.EventQueue;
 
 import javax.swing.JFrame;
+
+import it.unibs.pajc.windowCore.client.GamePanel;
+
 import java.awt.BorderLayout;
 
 public class windowAppMain {

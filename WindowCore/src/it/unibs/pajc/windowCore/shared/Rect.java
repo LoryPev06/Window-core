@@ -1,4 +1,4 @@
-package it.unibs.pajc.windowCore;
+package it.unibs.pajc.windowCore.shared;
 
 public class Rect {
 	private final double x, y, width, height;

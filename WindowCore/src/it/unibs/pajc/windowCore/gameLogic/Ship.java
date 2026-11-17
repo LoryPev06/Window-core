@@ -1,6 +1,9 @@
 package it.unibs.pajc.windowCore.gameLogic;
 
 import it.unibs.pajc.windowCore.*;
+import it.unibs.pajc.windowCore.shared.EntityType;
+import it.unibs.pajc.windowCore.shared.PlayerInput;
+import it.unibs.pajc.windowCore.shared.Vector2;
 
 public class Ship extends Entity{
 	
