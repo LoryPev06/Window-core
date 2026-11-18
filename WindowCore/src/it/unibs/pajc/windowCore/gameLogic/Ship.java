@@ -19,23 +19,44 @@ public class Ship extends Entity{
 		this.playerIndex = playerIndex;
 		this.input= PlayerInput.NONE;
 		this.velocity = Vector2.ZERO;
-		this.rotation = 0.0;
 	}
 	
 	public void setInput(PlayerInput in) {input = in;}
+	
+	public void setPosition(Vector2 p) {this.pos = p;}
 
 	@Override
 	public void update(double dt) {
-		if (input.direction() != Vector2.ZERO) {
+		if (input.direction().mod() != 0) {
 			velocity = velocity.add(input.direction().prod(VariableCollector.SHIP_ACCELERATION*dt));
-			velocity = velocity.direction().prod(VariableCollector.SHIP_MAX_SPEED); //clamp
+			if (velocity.mod() > VariableCollector.SHIP_MAX_SPEED)
+				velocity = velocity.direction().prod(VariableCollector.SHIP_MAX_SPEED); //clamp
+			
 		} else {
-			velocity = velocity.prod(dt/VariableCollector.SHIP_FRICTION);
-			if (velocity.mod()<=VariableCollector.SHIP_MIN_VELOCITY) velocity = Vector2.ZERO;
+			double newSpeed = Math.max(0, velocity.mod() - VariableCollector.SHIP_FRICTION*dt);
+			velocity = velocity.direction().prod(newSpeed);
 		}
 		
 		this.pos = this.pos.add(velocity.prod(dt));
 		//clamp allo schermo...?
-		this.rotation = input.aim().sub(this.pos).angle();
 	}
+	
+	public void wallCollisionCheck(boolean xWall, boolean yWall) {
+		double newX = xWall ? 0.0 : velocity.x;
+		double newY = yWall ? 0.0 : velocity.y;
+		velocity = new Vector2 (newX, newY);
+	}
+	
+	public Vector2 pos() {return this.pos;}
+	
+	@Override
+	protected double angle() {
+		return input.aim().sub(pos).angle();
+	}
+	
+	@Override
+	protected int owner() {
+		return playerIndex;
+	}
+	
 }

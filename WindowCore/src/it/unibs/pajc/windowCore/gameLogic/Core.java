@@ -8,7 +8,7 @@ public class Core extends Entity{
 	private final int playerIndex;
 	
 	public Core (int id, Vector2 pos, int playerIndex) {
-		super(id, EntityType.SHIP, pos, VariableCollector.SHIP_RADIUS);
+		super(id, EntityType.CORE, pos, VariableCollector.CORE_RADIUS);
 		this.playerIndex = playerIndex;
 	}
 
@@ -16,5 +16,10 @@ public class Core extends Entity{
 	public void update(double dt) {
 		// TODO Auto-generated method stub
 		
+	}
+	
+	@Override
+	protected int owner() {
+		return playerIndex;
 	}
 }
