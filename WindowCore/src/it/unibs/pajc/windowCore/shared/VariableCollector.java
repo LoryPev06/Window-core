@@ -148,7 +148,10 @@ public final class VariableCollector {
     // NAVICELLA E PROIETTILI
     // ------------------------------------------------------------------
     public static final int    SHIP_RADIUS        = 20;
-    public static final double SHIP_SPEED         = 300;  // unita' del mondo al secondo
+    public static final double SHIP_MAX_SPEED         = 300;  // unita' del mondo al secondo
+    public static final double SHIP_ACCELERATION = 300;  // unita' del mondo al secondo
+    public static final double SHIP_FRICTION = 300;  // unita' del mondo al secondo
+    public static final double SHIP_MIN_VELOCITY = 1;
 
     public static final double FIRE_RATE          = 5;    // colpi al secondo
     public static final double FIRE_COOLDOWN_SEC  = 1.0 / FIRE_RATE;
