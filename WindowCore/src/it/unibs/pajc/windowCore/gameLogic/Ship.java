@@ -1,7 +1,7 @@
 package it.unibs.pajc.windowCore.gameLogic;
 
-import it.unibs.pajc.windowCore.*;
 import it.unibs.pajc.windowCore.shared.EntityType;
+import it.unibs.pajc.windowCore.shared.EntityView;
 import it.unibs.pajc.windowCore.shared.PlayerInput;
 import it.unibs.pajc.windowCore.shared.VariableCollector;
 import it.unibs.pajc.windowCore.shared.Vector2;
@@ -19,6 +19,7 @@ public class Ship extends Entity{
 		this.playerIndex = playerIndex;
 		this.input= PlayerInput.NONE;
 		this.velocity = Vector2.ZERO;
+		this.cooldown = VariableCollector.FIRE_RATE;
 	}
 	
 	public void setInput(PlayerInput in) {input = in;}
@@ -31,7 +32,6 @@ public class Ship extends Entity{
 			velocity = velocity.add(input.direction().prod(VariableCollector.SHIP_ACCELERATION*dt));
 			if (velocity.mod() > VariableCollector.SHIP_MAX_SPEED)
 				velocity = velocity.direction().prod(VariableCollector.SHIP_MAX_SPEED); //clamp
-			
 		} else {
 			double newSpeed = Math.max(0, velocity.mod() - VariableCollector.SHIP_FRICTION*dt);
 			velocity = velocity.direction().prod(newSpeed);
@@ -58,5 +58,4 @@ public class Ship extends Entity{
 	protected int owner() {
 		return playerIndex;
 	}
-	
 }

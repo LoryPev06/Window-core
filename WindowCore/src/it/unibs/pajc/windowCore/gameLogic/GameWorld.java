@@ -26,6 +26,7 @@ public class GameWorld {
 	}
 	
 	private void setup() {
+		this.worldBounds = new Rect(0, 0, VariableCollector.WORLD_WIDTH, VariableCollector.WORLD_HEIGHT);
 		idCounter = 1;
 		ships = new Ship[playerCount];
 		cores = new Core[playerCount];
@@ -55,6 +56,8 @@ public class GameWorld {
 		ships[playerIndex].setInput(in);
 	}
 	
+	public Rect getPlayerWindow(int i) { return playerWindows[i]; }
+	
 	public List<EntityView> getViews (){
 		ArrayList<EntityView> viewList = new ArrayList<>();
 		for (int i=0; i<playerCount; i++) {
@@ -63,5 +66,7 @@ public class GameWorld {
 		}
 		return viewList;
 	}
+	
+	
 	
 }

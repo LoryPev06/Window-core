@@ -1,5 +1,7 @@
 package it.unibs.pajc.windowCore.shared;
 
+import java.awt.Color;
+
 /**
  * Parametri di base del gioco, condivisi tra client e server.
  *
@@ -147,10 +149,10 @@ public final class VariableCollector {
     // ------------------------------------------------------------------
     // NAVICELLA E PROIETTILI
     // ------------------------------------------------------------------
-    public static final int    SHIP_RADIUS        = 20;
-    public static final double SHIP_MAX_SPEED         = 300;  // unita' del mondo al secondo
-    public static final double SHIP_ACCELERATION = 300;  // unita' del mondo al secondo
-    public static final double SHIP_FRICTION = 300;  // unita' del mondo al secondo
+    public static final int    SHIP_RADIUS = 20;
+    public static final double SHIP_MAX_SPEED = 200;  // unita' del mondo al secondo
+    public static final double SHIP_ACCELERATION = 200;  // unita' del mondo al secondo
+    public static final double SHIP_FRICTION = 200;  // unita' del mondo al secondo
     public static final double SHIP_MIN_VELOCITY = 1;
 
     public static final double FIRE_RATE          = 5;    // colpi al secondo
@@ -159,7 +161,16 @@ public final class VariableCollector {
     public static final int    BULLET_RADIUS      = 5;
     public static final double BULLET_SPEED       = 700;
     public static final int    BULLET_DAMAGE      = 10;
-
+    public static final Color[] PLAYER_COLORS = {
+    		new Color(231, 169, 119), //pesca
+    		// new Color (143, 57, 133), //violetto
+    		new Color (126, 161, 114), //verde
+    		new Color(7, 177, 171), //verde acqua
+    		new Color (227, 101, 91) //corallo
+    		
+    };
+    public static final Color BG_COLOR = Color.gray;
+    
     // ------------------------------------------------------------------
     // NEMICI
     // ------------------------------------------------------------------

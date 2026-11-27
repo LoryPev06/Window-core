@@ -7,11 +7,15 @@ import javax.swing.JFrame;
 import it.unibs.pajc.windowCore.client.GamePanel;
 import it.unibs.pajc.windowCore.client.InputManager;
 import it.unibs.pajc.windowCore.client.ViewportMapper;
+import it.unibs.pajc.windowCore.gameLogic.GameWorld;
+import it.unibs.pajc.windowCore.shared.VariableCollector;
 
 import java.awt.BorderLayout;
 
 public class windowAppMain {
 
+	private long last;
+	
 	private JFrame frame;
 
 	/**
@@ -35,6 +39,7 @@ public class windowAppMain {
 	 */
 	public windowAppMain() {
 		initialize();
+		last = System.nanoTime();
 	}
 
 	/**
@@ -48,8 +53,20 @@ public class windowAppMain {
 		GamePanel playerWindow = new GamePanel();
 		frame.getContentPane().add(playerWindow, BorderLayout.CENTER);
 		
+		GameWorld mondo = new GameWorld(1);
+		
 		InputManager input = new InputManager(playerWindow, new ViewportMapper(playerWindow));
-		new javax.swing.Timer(500, e -> System.out.println(input.getInput())).start();
+		new javax.swing.Timer((int) (VariableCollector.TICK_DT*1000), e -> {
+			long now = System.nanoTime();
+			double dt = (now - last) / 1e9;   // secondi
+			last = now;
+			
+			mondo.setInput(0, input.getInput());
+			mondo.update(dt);
+			playerWindow.setViews(mondo.getViews());
+			playerWindow.setWindowRect(mondo.getPlayerWindow(0));
+			playerWindow.repaint();
+		}).start();
 	}
 
 }
