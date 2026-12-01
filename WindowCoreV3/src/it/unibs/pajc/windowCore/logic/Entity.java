@@ -1,16 +1,14 @@
-package it.unibs.pajc.windowCore.gameLogic;
+package it.unibs.pajc.windowCore.logic;
 
-import it.unibs.pajc.windowCore.shared.EntityType;
-import it.unibs.pajc.windowCore.shared.EntityView;
-import it.unibs.pajc.windowCore.shared.Vector2;
+import it.unibs.pajc.windowCore.shared.*;
 
 public abstract class Entity {
     protected final int id;
-    protected final EntityType type;
     protected Vector2 pos;            // Vector2 e' immutabile: si riassegna il riferimento
     protected final double radius;
+    protected final EntityView.EntityType type;
 
-    protected Entity(int id, EntityType type, Vector2 pos, double radius) {
+    protected Entity(int id, EntityView.EntityType type, Vector2 pos, double radius) {
     	this.id = id;
     	this.type = type;
     	this.pos = pos;

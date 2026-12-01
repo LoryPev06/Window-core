@@ -1,10 +1,7 @@
-package it.unibs.pajc.windowCore.gameLogic;
+package it.unibs.pajc.windowCore.logic;
 
-import it.unibs.pajc.windowCore.shared.EntityType;
-import it.unibs.pajc.windowCore.shared.EntityView;
-import it.unibs.pajc.windowCore.shared.PlayerInput;
-import it.unibs.pajc.windowCore.shared.VariableCollector;
-import it.unibs.pajc.windowCore.shared.Vector2;
+import it.unibs.pajc.windowCore.shared.*;
+
 
 public class Ship extends Entity{
 	
@@ -15,7 +12,7 @@ public class Ship extends Entity{
     private double rotation;
 	
 	public Ship (int id, Vector2 pos, int playerIndex) {
-		super(id, EntityType.SHIP, pos, VariableCollector.SHIP_RADIUS);
+		super(id, EntityView.EntityType.SHIP, pos, VariableCollector.SHIP_RADIUS);
 		this.playerIndex = playerIndex;
 		this.input= PlayerInput.NONE;
 		this.velocity = Vector2.ZERO;
@@ -28,8 +25,8 @@ public class Ship extends Entity{
 
 	@Override
 	public void update(double dt) {
-		if (input.direction().mod() != 0) {
-			velocity = velocity.add(input.direction().prod(VariableCollector.SHIP_ACCELERATION*dt));
+		if (input.dir().mod() != 0) {
+			velocity = velocity.add(input.dir().prod(VariableCollector.SHIP_ACCELERATION*dt));
 			if (velocity.mod() > VariableCollector.SHIP_MAX_SPEED)
 				velocity = velocity.direction().prod(VariableCollector.SHIP_MAX_SPEED); //clamp
 		} else {
@@ -42,8 +39,8 @@ public class Ship extends Entity{
 	}
 	
 	public void wallCollisionCheck(boolean xWall, boolean yWall) {
-		double newX = xWall ? 0.0 : velocity.x;
-		double newY = yWall ? 0.0 : velocity.y;
+		double newX = xWall ? 0.0 : velocity.x();
+		double newY = yWall ? 0.0 : velocity.y();
 		velocity = new Vector2 (newX, newY);
 	}
 	

@@ -1,14 +1,13 @@
-package it.unibs.pajc.windowCore.gameLogic;
+package it.unibs.pajc.windowCore.logic;
 
-import it.unibs.pajc.windowCore.shared.EntityType;
-import it.unibs.pajc.windowCore.shared.VariableCollector;
-import it.unibs.pajc.windowCore.shared.Vector2;
+import it.unibs.pajc.windowCore.shared.*;
+
 
 public class Core extends Entity{
 	private final int playerIndex;
 	
 	public Core (int id, Vector2 pos, int playerIndex) {
-		super(id, EntityType.CORE, pos, VariableCollector.CORE_RADIUS);
+		super(id, EntityView.EntityType.CORE, pos, VariableCollector.CORE_RADIUS);
 		this.playerIndex = playerIndex;
 	}
 

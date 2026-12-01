@@ -12,7 +12,7 @@ public class Rect {
 	}
 	
 	public static Rect fromCenter(Vector2 c, double w, double h) {
-		return new Rect(c.x - w / 2, c.y - h / 2, w, h);
+		return new Rect(c.x() - w / 2, c.y() - h / 2, w, h);
 	}
 
 	public double right()  {return x + width;}
@@ -25,25 +25,33 @@ public class Rect {
 	public double height() {return height;}
 	
 	public boolean contains (Vector2 p) {
-		if (p.x >= x && p.x < x+width) {
-			if (p.y >= y && p.y < y+height) return true;
+		if (p.x() >= x && p.x() < x+width) {
+			if (p.y() >= y && p.y() < y+height) return true;
 		}
 		return false;
 	}
 	
 	public boolean containsCircle (Vector2 c, double r) {
-		return (c.x >=x+r && c.x <= right()-r && c.y >= y+r && c.y <= bottom()-r);
+		return (c.x() >=x+r && c.x() <= right()-r && c.y() >= y+r && c.y() <= bottom()-r);
 	}
 	
 	public Vector2 clamp(Vector2 p, double margin) {
-		double tmpX = Math.max(x+margin, Math.min(right()-margin,  p.x));
-		double tmpY = Math.max(y+margin, Math.min(bottom()-margin,  p.y));
+		double tmpX = Math.max(x+margin, Math.min(right()-margin,  p.x()));
+		double tmpY = Math.max(y+margin, Math.min(bottom()-margin,  p.y()));
 		return new Vector2(tmpX, tmpY);
 	}
 	
 	public boolean collidesWithCircle (Vector2 c, double r) {
 		Vector2 tmp = clamp(c, 0);
 		return c.dist(tmp) <=r;
+	}
+	
+	public Rect clampOutside (Rect outsideMargin) {
+		double newX = Math.max(outsideMargin.x(), x);
+		double newY = Math.max(outsideMargin.y(), y);
+		double newRight = Math.min(outsideMargin.right(), right());
+		double newBottom = Math.min(outsideMargin.bottom(), bottom());
+		return new Rect (newX, newY, newRight - newX, newBottom - newY);
 	}
 	
 	

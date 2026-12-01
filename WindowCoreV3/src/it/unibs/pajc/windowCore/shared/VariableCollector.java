@@ -138,7 +138,7 @@ public final class VariableCollector {
     public static final int    PLAYER_WINDOW_MAX_HEIGHT    = WORLD_HEIGHT;
 
     /** Di quanto si sposta un bordo quando un proiettile lo colpisce. */
-    public static final int    WINDOW_EXPAND_PER_HIT = 20;
+    public static final int    WINDOW_EXPAND_PER_HIT = 75;
 
     /** Velocita' di restringimento (1/secondo): la distanza dal margine decade come exp(-k * t). */
     public static final double WINDOW_SHRINK_RATE    = 0.5;
@@ -146,6 +146,8 @@ public final class VariableCollector {
     /** Distanza minima che un bordo mantiene dalla navicella quando si restringe. */
     public static final int    WINDOW_SHRINK_MARGIN  = 30;
 
+    public static final double WINDOW_EXPAND_DECEL = 40;
+    
     // ------------------------------------------------------------------
     // NAVICELLA E PROIETTILI
     // ------------------------------------------------------------------
@@ -181,4 +183,5 @@ public final class VariableCollector {
     public static final double ENEMY_ATTACK_COOLDOWN_SEC = 1.0;
 
     public static final double ENEMY_SPAWN_INTERVAL_SEC  = 2.0;
+	
 }

@@ -1,5 +1,6 @@
 package it.unibs.pajc.windowCore.shared;
 
+import java.awt.Point;
 import java.util.Locale;
 
 /**
@@ -15,13 +16,16 @@ public final class Vector2 {
 	public static final Vector2 UP = new Vector2(0, -1);
 	
 
-	public final double x;
-	public final double y;
+	private final double x;
+	private final double y;
 
 	public Vector2(double x, double y) {
 		this.x = x;
 		this.y = y;
 	}
+	
+	public double x() {return x;}
+	public double y() {return y;}
 
 	public Vector2 add(Vector2 v) {return new Vector2(x + v.x, y + v.y);}
 	public Vector2 sub(Vector2 v) {return new Vector2(x - v.x, y - v.y);}
@@ -41,6 +45,10 @@ public final class Vector2 {
 
 	public Vector2 flipH() {return new Vector2(-x, y);}
 	public Vector2 flipV() {return new Vector2(x, -y);}
+	
+	public static Vector2 fromPoint (Point p) {
+		return new Vector2(p.getX(), p.getY());
+	}
 
 	/** Angolo in radianti rispetto all'asse x positivo, in (-PI, PI]. */
 	public double angle() {return Math.atan2(y, x);}
