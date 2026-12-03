@@ -11,6 +11,7 @@ public class GameWorld {
 	private int playerCount;
 	private Ship[] ships;
 	private Core[] cores;
+	private List<Bullet> bullets;
 	private PlayerWindow[] playerWindows;
 	private Rect worldBounds;
 	private PlayerInput in;
@@ -40,6 +41,7 @@ public class GameWorld {
 			playerWindows[i] = new PlayerWindow(i, VariableCollector.shipStart(playerCount, i));
 		}
 		wallCollisionCounter = 30;
+		bullets = new ArrayList<Bullet>();
 
 	}
 	
@@ -53,18 +55,47 @@ public class GameWorld {
 			Vector2 after  = win.clampShipPosition(before, VariableCollector.SHIP_RADIUS);
 			tmp.setPosition(after);
 			tmp.wallCollisionCheck(before.x() != after.x(), before.y() != after.y());
-			if (wallCollisionCounter == 0) {
-				if (in.shooting()) {
-					wallCollisionCounter = 75;
-					Vector2 v = in.aim().sub(new Vector2(960, 540)).direction();
-					win.expand(v);
-					System.out.printf("Bullet #%d, dir: (%.1f, %.1f)\n", counter++, v.x(), v.y());
-				}
-				
-			} else wallCollisionCounter--;
+			
+			if (tmp.tryShooting(dt)) {
+				spawnBullet(tmp.pos(), tmp.angle(), tmp.owner());
+			}
+			
+//			if (wallCollisionCounter == 0) {
+//				if (in.shooting()) {
+//					wallCollisionCounter = 75;
+//					Vector2 v = in.aim().sub(new Vector2(960, 540)).direction();
+//					win.expand(v);
+//					System.out.printf("Bullet #%d, dir: (%.1f, %.1f)\n", counter++, v.x(), v.y());
+//				}
+//				
+//			} else wallCollisionCounter--;
+			
+			
+			
 		}
+		
+		for (Bullet b: bullets) {
+			b.update(dt);
+			bulletCollisionCheck(b);
+		}
+		bullets.removeIf(b -> !b.isActive());
+		
 	}
 	
+	private void bulletCollisionCheck(Bullet b) {
+		int o = b.owner();
+		if (!playerWindows[o].view().containsCircle(b.pos, b.radius)) {
+			playerWindows[o].expand(Vector2.directionFromAngle(b.angle()));
+			b.despawn();;
+		}
+		
+	}
+
+	private void spawnBullet(Vector2 pos, double angle, int owner) {
+		Bullet tmp = new Bullet (idCounter++, EntityView.EntityType.BULLET, pos, VariableCollector.BULLET_RADIUS, angle, owner);
+		bullets.add(tmp);
+	}
+
 	public PlayerWindow getPlayerWindow(int i) { return playerWindows[i]; }
 	
 	public List<EntityView> getViews (){
@@ -73,6 +104,7 @@ public class GameWorld {
 			viewList.add(ships[i].toView());
 			viewList.add(cores[i].toView());
 		}
+		for (Bullet b: bullets) viewList.add(b.getView());
 		return viewList;
 	}
 	

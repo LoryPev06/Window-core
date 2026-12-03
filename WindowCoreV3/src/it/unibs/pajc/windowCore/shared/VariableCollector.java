@@ -169,8 +169,16 @@ public final class VariableCollector {
     		new Color (126, 161, 114), //verde
     		new Color(7, 177, 171), //verde acqua
     		new Color (227, 101, 91) //corallo
-    		
     };
+    
+    public static final Color[] BULLET_COLORS = {
+    		new Color(171, 140, 115), // pesca
+    		new Color(118, 136, 112), // verde
+    		new Color(59, 144, 141),  // verde acqua
+    		new Color(169, 106, 101), // corallo
+    		new Color(127, 84, 122)   // violetto
+    };
+    
     public static final Color BG_COLOR = Color.gray;
     
     // ------------------------------------------------------------------
@@ -183,5 +191,8 @@ public final class VariableCollector {
     public static final double ENEMY_ATTACK_COOLDOWN_SEC = 1.0;
 
     public static final double ENEMY_SPAWN_INTERVAL_SEC  = 2.0;
+	public static final double SPESSORE_CONTORNO_FINESTRA = 3;
+    
+    public static enum SHIP_ACTION {NONE, SHOOTING};
 	
 }

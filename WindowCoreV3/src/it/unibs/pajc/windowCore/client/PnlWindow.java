@@ -60,7 +60,7 @@ public class PnlWindow extends JPanel {
 	protected void paintComponent(Graphics g2) {
 		super.paintComponent(g2);
 
-		Snapshot s = snapshot;               // una sola lettura: stesso snapshot per tutto il disegno
+		Snapshot s = snapshot;
 		AffineTransform t = worldToPanel(s);
 		if (t == null) return;
 
@@ -68,11 +68,9 @@ public class PnlWindow extends JPanel {
 		try {
 			g.setRenderingHint(RenderingHints.KEY_ANTIALIASING, RenderingHints.VALUE_ANTIALIAS_ON);
 
-			// barre: tutto il pannello nero, in coordinate del pannello
 			g.setColor(Color.BLACK);
 			g.fillRect(0, 0, getWidth(), getHeight());
 
-			// da qui in poi si disegna in coordinate del mondo
 			g.transform(t);
 			Rect vp = s.viewport();
 			Rectangle2D area = new Rectangle2D.Double(vp.x(), vp.y(), vp.width(), vp.height());
@@ -87,9 +85,8 @@ public class PnlWindow extends JPanel {
 	}
 
 	private void disegnaMondo(Graphics2D g, Snapshot s) {
-		// contorno dell'area visibile, rientrato di meta' spessore perche' il clip non lo tagli
 		Rect vp = s.viewport();
-		double sp = 3;
+		double sp = VariableCollector.SPESSORE_CONTORNO_FINESTRA;
 		g.setColor(Color.WHITE);
 		g.setStroke(new BasicStroke((float) sp));
 		g.draw(new Rectangle2D.Double(vp.x() + sp / 2, vp.y() + sp / 2, vp.width() - sp, vp.height() - sp));
@@ -105,7 +102,8 @@ public class PnlWindow extends JPanel {
 			switch (v.type()) {
 			case SHIP -> disegnaCerchio(g, v.pos(), v.radius(), colorePlayer(v.owner()));
 			case CORE -> disegnaCerchio(g, v.pos(), v.radius(), Color.DARK_GRAY);
-			default -> { } // altri tipi: da aggiungere (EntityRenderer)
+			case BULLET -> disegnaCerchio(g, v.pos(), v.radius(), Color.WHITE);
+			default -> { } 
 			}
 		}
 	}

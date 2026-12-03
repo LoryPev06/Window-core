@@ -54,6 +54,10 @@ public class Rect {
 		return new Rect (newX, newY, newRight - newX, newBottom - newY);
 	}
 	
+//	public boolean borderCollidesWithCircle (Vector2 c, double r) {
+//		Vector2 tmp = clamp(c, 0);
+//		return c.dist(tmp) <=r;
+//	}
 	
 	
 }

@@ -16,7 +16,7 @@ public class Ship extends Entity{
 		this.playerIndex = playerIndex;
 		this.input= PlayerInput.NONE;
 		this.velocity = Vector2.ZERO;
-		this.cooldown = VariableCollector.FIRE_RATE;
+		this.cooldown = VariableCollector.FIRE_COOLDOWN_SEC;
 	}
 	
 	public void setInput(PlayerInput in) {input = in;}
@@ -36,6 +36,8 @@ public class Ship extends Entity{
 		
 		this.pos = this.pos.add(velocity.prod(dt));
 		//clamp allo schermo...?
+		
+		cooldown -= dt;
 	}
 	
 	public void wallCollisionCheck(boolean xWall, boolean yWall) {
@@ -54,5 +56,17 @@ public class Ship extends Entity{
 	@Override
 	protected int owner() {
 		return playerIndex;
+	}
+	
+	public boolean tryShooting(double dt) {
+		cooldown -= dt;
+		if (cooldown <= 0 && input.shooting()) {
+			resetShootingCooldown();
+			return true;
+		} else return false;
+	}
+	
+	private void resetShootingCooldown() {
+		this.cooldown = VariableCollector.FIRE_COOLDOWN_SEC;
 	}
 }

@@ -70,4 +70,9 @@ public final class Vector2 {
 	/** Locale.US: sempre il punto decimale, anche se il testo finisse in un messaggio di rete. */
 	@Override
 	public String toString() {return String.format(Locale.US, "(%.2f, %.2f)", x, y);}
+	
+	public static Vector2 directionFromAngle(double angle) {
+		return new Vector2 (Math.cos(angle), Math.sin(angle));
+		
+	}
 }
