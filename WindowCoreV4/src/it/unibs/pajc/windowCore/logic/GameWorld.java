@@ -85,7 +85,7 @@ public class GameWorld {
 	private void bulletCollisionCheck(Bullet b) {
 		int o = b.owner();
 		if (!playerWindows[o].view().containsCircle(b.pos, b.radius)) {
-			playerWindows[o].expand(Vector2.directionFromAngle(b.angle()));
+			playerWindows[o].expand(playerWindows[o].getBulletContactSide(b), b.damage());
 			b.despawn();;
 		}
 		

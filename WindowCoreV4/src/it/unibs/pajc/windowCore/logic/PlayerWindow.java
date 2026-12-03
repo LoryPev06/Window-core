@@ -46,50 +46,48 @@ public class PlayerWindow {
 	}
 
 	public void update(double dt, Vector2 ship) {
-	    double targetR = Math.max(ship.x() + WMin / 2, xL() + WMin);
-	    double targetL = Math.min(ship.x() - WMin / 2, xR() - WMin);
-	    double targetU = Math.min(ship.y() - HMin / 2, yD() - HMin);
-	    double targetD = Math.max(ship.y() + HMin / 2, yU() + HMin);
-
-	    double right = moveWall(Vector2.RIGHT, xR(), targetR, dt);
-	    double left  = moveWall(Vector2.LEFT,  xL(), targetL, dt);
-	    double up    = moveWall(Vector2.UP,    yU(), targetU, dt);
-	    double down  = moveWall(Vector2.DOWN,  yD(), targetD, dt);
+	    double right = moveWall(Vector2.RIGHT, dt);
+	    double left  = moveWall(Vector2.LEFT, dt);
+	    double up    = moveWall(Vector2.UP, dt);
+	    double down  = moveWall(Vector2.DOWN, dt);
 
 	    view = new Rect(left, up, right - left, down - up);
 	}
 	
 	//x_nuova = target + (x − target) · e^(−k·dt)
 	
-	private double moveWall(Vector2 side, double pos, double target, double dt) {
-	    double dir = side.x() + side.y();
-	    double vel = this.velocita.get(side);
-	    boolean expanding = vel > 0;
-	    boolean overshoot = dir * (pos - target) > 0;
+	private double moveWall(Vector2 side, double dt) {
+	    boolean orizzontale = side.equals(Vector2.UP) || side.equals(Vector2.DOWN);
+	    double dimensione = orizzontale ? view.height() : view.width();
+	    double minimo = orizzontale
+	            ? VariableCollector.PLAYER_WINDOW_MIN_HEIGHT
+	            : VariableCollector.PLAYER_WINDOW_MIN_WIDTH;
 
-	    if (expanding) {
-	        double newVel = Math.max(0, vel - VariableCollector.WINDOW_EXPAND_DECEL * dt);
-	        this.velocita.put(side, newVel);
-	        return pos + dir * vel * dt;
-	    }
+	    double pos;
+	    if (side.equals(Vector2.UP)) pos = view.y();
+	    else if (side.equals(Vector2.DOWN)) pos = view.bottom();
+	    else if (side.equals(Vector2.LEFT)) pos = view.x();
+	    else pos = view.right();
 
-	    if (overshoot) {
-	        double k = VariableCollector.WINDOW_SHRINK_RATE;
-	        return target + (pos - target) * Math.exp(-k * dt);
-	    }
+	    double v = velocita.get(side) - VariableCollector.WINDOW_EXPAND_DECEL * dt;
+	    v = Math.max(v, VariableCollector.WINDOW_SHRINK_MAX_SPEED);
+	    if (v < 0 && dimensione <= minimo) v = 0;
+	    velocita.put(side, v);
 
-	    return pos;
+	    double direzione = side.x() + side.y();
+	    return pos + direzione * v * dt;
 	}
 	
-	public void expand (Vector2 dir) {
-		if (dir.x() > 0) hit(Vector2.RIGHT, dir.x());
-		else hit (Vector2.LEFT, -dir.x());
-		if (dir.y() > 0) hit(Vector2.DOWN, dir.y());
-		else hit(Vector2.UP, -dir.y());
+	public void expand(Vector2 v, double amount) {
+		velocita.put(v, amount * VariableCollector.WINDOW_EXPAND_SPEED_PER_HIT);
 	}
-	
-	private void hit(Vector2 v, double amount) {
-		velocita.put(v, amount * VariableCollector.WINDOW_EXPAND_PER_HIT);
+
+	public Vector2 getBulletContactSide(Bullet b) {
+		if (b.pos.x() + b.radius >= view.right()) return Vector2.RIGHT;
+		if (b.pos.x() - b.radius <= view.x()) return Vector2.LEFT;
+		if (b.pos.y() + b.radius >= view.bottom()) return Vector2.DOWN;
+		if (b.pos.y() - b.radius <= view.y()) return Vector2.UP;
+		return Vector2.ZERO;
 	}
 	
 }

@@ -73,6 +73,17 @@ public final class Vector2 {
 	
 	public static Vector2 directionFromAngle(double angle) {
 		return new Vector2 (Math.cos(angle), Math.sin(angle));
-		
 	}
+	
+	public Vector2 clampNearestCardinalDirection() {
+		if (Math.abs(x) >= Math.abs(y)) {
+			if (x > 0) return Vector2.RIGHT;
+			else return Vector2.LEFT;
+		}
+		else {
+			if (y > 0) return Vector2.DOWN;
+			else return Vector2.UP;
+		}
+	}
+	
 }

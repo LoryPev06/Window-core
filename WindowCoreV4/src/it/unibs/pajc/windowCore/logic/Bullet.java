@@ -7,12 +7,14 @@ public class Bullet extends Entity{
 	private Vector2 velocity;
 	private int owner;
 	private boolean active;
+	private double damage;
 	
 	protected Bullet(int id, EntityView.EntityType type, Vector2 pos, double radius, double angle, int owner) {
 		super(id, type, pos, radius);
 		this.velocity = Vector2.directionFromAngle(angle).prod(VariableCollector.BULLET_SPEED);
 		this.owner = owner;
 		this.active = true;
+		this.damage = VariableCollector.BULLET_DAMAGE;
 	}
 	
 	public EntityView getView() {
@@ -34,6 +36,8 @@ public class Bullet extends Entity{
 	protected int owner() {
 		return owner;
 	}
+	
+	public double damage() {return damage;}
 	
 	public void despawn() {active = false;}
 	public boolean isActive() {return active;}

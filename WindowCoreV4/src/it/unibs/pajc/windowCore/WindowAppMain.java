@@ -48,26 +48,34 @@ public class WindowAppMain {
 		frame.setBounds(100, 100, 450, 300);
 		frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
 		
-		GameWorld mondo = new GameWorld (4);
+		int numeroPlayer = 3;		
+		PnlWindow[] players = new PnlWindow[numeroPlayer];
+		LocalController[] controllers = new LocalController[numeroPlayer];
+		
+		for (int i=0; i<numeroPlayer; i++) {
+			players[i] = new PnlWindow();
+			controllers[i] = new LocalController(players[i]);
+		}
+		
+		GameWorld mondo = new GameWorld (numeroPlayer);
 		PnlWindow view = new PnlWindow();
-		LocalController controller = new LocalController(view);
-		//frame.getContentPane().add(view, BorderLayout.CENTER);
-		
 		PnlWindow player = new PnlWindow();
-		//frame.getContentPane().add(player, BorderLayout.CENTER);
+		LocalController controller = new LocalController(player);
 		
-		frame.getContentPane().setLayout(new GridLayout(2, 1));   // 1 riga, 2 colonne
+		if (numeroPlayer == 1) frame.getContentPane().setLayout(new GridLayout(2, 1));
+		else if (numeroPlayer == 2 || numeroPlayer == 3) frame.getContentPane().setLayout(new GridLayout(2, 2));   
+		else frame.getContentPane().setLayout(new GridLayout(3, 2));
 		frame.getContentPane().add(view);
-		frame.getContentPane().add(player);
+		for (int i=0; i<numeroPlayer; i++) frame.getContentPane().add(players[i]);
 		
 		Timer timer = new Timer(16, e -> {
 			long now = System.nanoTime();
 			double dt = (now - last)*1e-9;
 			last = now;
-			mondo.input(controller.getPlayerInput(), 0);
+			for (int i=0; i<numeroPlayer; i++) mondo.input(controllers[i].getPlayerInput(), i);
 			mondo.update(dt);
 			view.render(mondo.fullSnapshot());
-			player.render(mondo.playerSnapshot(0));
+			for (int i=0; i<numeroPlayer; i++) players[i].render(mondo.playerSnapshot(i));
 		});
 		timer.start();
 	}
