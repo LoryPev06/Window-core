@@ -43,7 +43,7 @@ public class WindowAppMain {
 	 * Create the application.
 	 */
 	public WindowAppMain() {
-		initializePlayer();
+		initializePlayerV2();
 	}
 
 	long last = System.nanoTime();
@@ -103,7 +103,7 @@ public class WindowAppMain {
 	    Dimension screen = Toolkit.getDefaultToolkit().getScreenSize();
 	    frame.setBounds(0, 0, screen.width, screen.height);
 
-	    PnlWindow sfondo = new PnlWindow(true);   // livello trasparente
+	    PnlWindow sfondo = new PnlWindow();   // livello trasparente
 	    sfondo.setLayout(null);
 	    frame.setContentPane(sfondo);
 
@@ -135,6 +135,39 @@ public class WindowAppMain {
 	        view.setBounds((int) Math.round(a.getX()), (int) Math.round(a.getY()),
 	                       (int) Math.round(b.getX() - a.getX()), (int) Math.round(b.getY() - a.getY()));
 	        view.render(mondo.playerSnapshot(0));
+	    });
+	    timer.start();
+	}
+	
+	private void initializePlayerV2() {
+	    frame = new JFrame();
+	    frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+	    frame.setUndecorated(true);
+	    frame.setBackground(new Color(0, 0, 0, 0));
+	    Dimension screen = Toolkit.getDefaultToolkit().getScreenSize();
+	    frame.setBounds(0, 0, screen.width, screen.height);
+
+	    PnlWindow view = new PnlWindow();         // pannello del player
+	    frame.getContentPane().add(view);
+
+	    int numeroPlayer = 1;
+	    LocalController controller = new LocalController(view);
+	    GameWorld mondo = new GameWorld(numeroPlayer);
+
+	    frame.addWindowListener(new WindowAdapter() {
+	        @Override public void windowOpened(WindowEvent e) { view.requestFocusInWindow(); }
+	    });
+
+	    last = System.nanoTime();
+	    Timer timer = new Timer(16, e -> {
+	        long now = System.nanoTime();
+	        double dt = (now - last) * 1e-9;
+	        last = now;
+
+	        mondo.input(controller.getPlayerInput(), 0);
+	        mondo.update(dt);
+	        
+	        view.render(mondo.fullSnapshot());
 	    });
 	    timer.start();
 	}
