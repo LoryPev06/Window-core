@@ -51,13 +51,14 @@ public class GameWorld {
 			PlayerWindow win = playerWindows[i];
 			tmp.update(dt);
 			win.update(dt, tmp.pos());
+			win.clampToWorld(worldBounds);
 			Vector2 before = tmp.pos;
 			Vector2 after  = win.clampShipPosition(before, VariableCollector.SHIP_RADIUS);
 			tmp.setPosition(after);
 			tmp.wallCollisionCheck(before.x() != after.x(), before.y() != after.y());
 			
 			if (tmp.tryShooting(dt)) {
-				spawnBullet(tmp.pos(), tmp.angle(), tmp.owner());
+				spawnBullet(tmp.pos(), in.aim().sub(tmp.pos()).angle(), tmp.owner());
 			}
 			
 //			if (wallCollisionCounter == 0) {
@@ -86,6 +87,7 @@ public class GameWorld {
 		int o = b.owner();
 		if (!playerWindows[o].view().containsCircle(b.pos, b.radius)) {
 			playerWindows[o].expand(playerWindows[o].getBulletContactSide(b), b.damage());
+			
 			b.despawn();;
 		}
 		

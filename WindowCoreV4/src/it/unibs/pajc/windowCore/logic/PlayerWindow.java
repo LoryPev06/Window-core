@@ -89,5 +89,26 @@ public class PlayerWindow {
 		if (b.pos.y() - b.radius <= view.y()) return Vector2.UP;
 		return Vector2.ZERO;
 	}
+
+	public void clampToWorld(Rect worldBounds) {
+		double right = view.right(), left = view.x(), up = view.y(), down = view.bottom();
+		if (right > worldBounds.right()) {
+			velocita.put(Vector2.RIGHT, 0.0);
+			right = worldBounds.right();
+		}
+		if (left < worldBounds.x()) {
+			velocita.put(Vector2.LEFT, 0.0);
+			left = worldBounds.x();
+		}
+		if (up < worldBounds.y()) {
+			velocita.put(Vector2.UP, 0.0);
+			up = worldBounds.y();
+		}
+		if (down > worldBounds.bottom()) {
+			velocita.put(Vector2.DOWN, 0.0);
+			down = worldBounds.bottom();
+		}
+		view = new Rect(left, up, Math.abs(right - left), Math.abs(down - up));
+	}
 	
 }

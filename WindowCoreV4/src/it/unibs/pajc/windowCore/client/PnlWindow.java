@@ -10,9 +10,15 @@ import it.unibs.pajc.windowCore.shared.*;
 public class PnlWindow extends JPanel {
 
 	private Snapshot snapshot;
-
+	private final boolean trasparente;
+	
 	public PnlWindow() {
+		this(false);
+	}
 
+	public PnlWindow(boolean trasparente) {
+	    this.trasparente = trasparente;
+	    setOpaque(!trasparente);
 	}
 
 	public void render(Snapshot s) {
@@ -67,7 +73,14 @@ public class PnlWindow extends JPanel {
 		Graphics2D g = (Graphics2D) g2.create();   // copia: non sporca le trasformazioni di Swing
 		try {
 			g.setRenderingHint(RenderingHints.KEY_ANTIALIASING, RenderingHints.VALUE_ANTIALIAS_ON);
-
+			
+			if (trasparente) {
+			    g.setComposite(AlphaComposite.Clear);
+			    g.fillRect(0, 0, getWidth(), getHeight());   // cancella i residui del frame precedente
+			    g.setComposite(AlphaComposite.SrcOver);
+			    g.transform(t);
+			} else {
+			
 			g.setColor(Color.BLACK);
 			g.fillRect(0, 0, getWidth(), getHeight());
 
@@ -79,6 +92,8 @@ public class PnlWindow extends JPanel {
 			g.clip(area);
 
 			disegnaMondo(g, s);
+			}
+			
 		} finally {
 			g.dispose();
 		}
@@ -107,6 +122,8 @@ public class PnlWindow extends JPanel {
 			}
 		}
 	}
+	
+	public void setSnapshot(Snapshot s) { snapshot = s; }
 
 	private Color colorePlayer(int owner) {
 		Color[] c = VariableCollector.PLAYER_COLORS;
