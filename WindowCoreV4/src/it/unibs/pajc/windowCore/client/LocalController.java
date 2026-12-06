@@ -1,5 +1,6 @@
 package it.unibs.pajc.windowCore.client;
 
+import java.awt.Component;
 import java.awt.Point;
 import java.awt.event.KeyEvent;
 import java.awt.event.MouseEvent;
@@ -16,13 +17,13 @@ import it.unibs.pajc.windowCore.shared.Vector2;
 
 public class LocalController implements Controller, MouseListener, MouseMotionListener{
 
-	private final PnlWindow view;
+	private final AbstractPnlWindow view;
 	private final Keyboard keyboard;
 	private Point mousePosition;
 	private boolean shooting;
 	private long ultimo;
 	
-	public LocalController(PnlWindow v) {
+	public LocalController(AbstractPnlWindow v) {
 		this.view = v;
 		this.keyboard = new Keyboard(view);
 		view.addMouseListener(this);

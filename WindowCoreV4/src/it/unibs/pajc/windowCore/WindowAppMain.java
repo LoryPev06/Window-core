@@ -43,7 +43,7 @@ public class WindowAppMain {
 	 * Create the application.
 	 */
 	public WindowAppMain() {
-		initializePlayerV2();
+		initialize();
 	}
 
 	long last = System.nanoTime();
@@ -55,20 +55,20 @@ public class WindowAppMain {
 		frame = new JFrame();
 		frame.setBounds(100, 100, 450, 300);
 		frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
-		frame.setUndecorated(true);
-		frame.setBackground(new Color(0, 0, 0, 0));
+		//frame.setUndecorated(true);
+		//frame.setBackground(new Color(0, 0, 0, 0));
 
-		int numeroPlayer = 2;
-		PnlWindow[] players = new PnlWindow[numeroPlayer];
+		int numeroPlayer = 1;
+		PnlWindowOld[] players = new PnlWindowOld[numeroPlayer];
 		LocalController[] controllers = new LocalController[numeroPlayer];
 
 		for (int i = 0; i < numeroPlayer; i++) {
-			players[i] = new PnlWindow();
+			players[i] = new PnlWindowOld();
 			controllers[i] = new LocalController(players[i]);
 		}
 
 		GameWorld mondo = new GameWorld(numeroPlayer);
-		PnlWindow view = new PnlWindow();
+		PnlWindowOld view = new PnlWindowOld();
 
 		if (numeroPlayer == 1)
 			frame.getContentPane().setLayout(new GridLayout(2, 1));
@@ -94,6 +94,8 @@ public class WindowAppMain {
 		});
 		timer.start();
 	}
+	
+	
 
 	private void initializePlayer() {
 	    frame = new JFrame();

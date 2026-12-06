@@ -1,5 +1,6 @@
 package it.unibs.pajc.windowCore.client;
 
+import java.awt.Component;
 import java.awt.Point;
 import java.awt.event.*;
 import java.util.HashSet;
@@ -13,10 +14,10 @@ import it.unibs.pajc.windowCore.logic.*;
 public class Keyboard {
 
 	private final Set<Integer> premuti = new HashSet<>();
-	private PnlWindow view;
+	private AbstractPnlWindow view;
 	
-	public Keyboard (PnlWindow c) {
-		view = c;
+	public Keyboard (AbstractPnlWindow view2) {
+		view = view2;
 		view.setFocusable(true);
 		view.addKeyListener(new KeyAdapter() {
 			@Override public void keyPressed(KeyEvent e) {premuti.add(e.getKeyCode());}
